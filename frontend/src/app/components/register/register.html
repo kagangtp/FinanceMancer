@@ -1,0 +1,35 @@
+<div class="register-card">
+  <h2>Join FinanceMancer</h2>
+  <p class="subtitle">Start tracking your wealth today</p>
+
+  @if (errorMessage()) {
+    <div class="error-box">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+    <div class="form-group">
+      <label for="fullName">Full Name</label>
+      <input id="fullName" type="text" formControlName="fullName" placeholder="John Doe">
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input id="email" type="email" formControlName="email" placeholder="name@company.com">
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" placeholder="Min. 6 characters">
+    </div>
+
+    <button type="submit" class="btn-register" [disabled]="registerForm.invalid || isLoading()">
+      {{ isLoading() ? 'Creating Account...' : 'Create Account' }}
+    </button>
+  </form>
+
+  <div class="login-footer">
+    Already have an account? <a routerLink="/login">Sign In</a>
+  </div>
+</div>

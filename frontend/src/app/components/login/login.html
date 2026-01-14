@@ -1,0 +1,22 @@
+<div class="login-card">
+  <h2>FinanceMancer</h2>
+  <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" formControlName="email">
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" formControlName="password">
+    </div>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit" [disabled]="loginForm.invalid || isLoading()">
+      {{ isLoading() ? 'Connecting...' : 'Login' }}
+    </button>
+  </form>
+</div>
